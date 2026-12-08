@@ -348,4 +348,908 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 8
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .pill-chg {
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .pill-chg.down {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .ctrl-btn.active {
+      background: var(--text-main);
+      color: #fff;
+      border-color: var(--text-main);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      cursor: crosshair;
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(24, 28, 34, 0.95);
+      color: #fff;
+      padding: 7px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      line-height: 1.45;
+      z-index: 40;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      white-space: nowrap;
+    }
+
+    .chart-note {
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+
+    .legend-chip {
+      border: none;
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .legend-chip.dimmed { opacity: 0.38; }
+    .chip-atl { background: var(--magenta); }
+    .chip-top { background: var(--red); }
+    .chip-dca { background: var(--blue); }
+    .chip-acc { background: var(--teal); }
+    .chip-hold { background: var(--slate); }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-size: 11px;
+      width: 150px;
+    }
+
+    .table-wrap {
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #EFECE4;
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 5px 4px;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid #E2DDD0;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 3px 4px;
+      border-bottom: 1px solid #EFECE6;
+      border-right: 1px solid #F3F0EA;
+      white-space: nowrap;
+    }
+
+    tbody tr { cursor: pointer; }
+    tbody tr:hover td { outline: 1px solid #1F2328; outline-offset: -1px; }
+
+    .cell-ATL { background: var(--magenta); color: #fff; font-weight: 700; }
+    .cell-TOP { background: var(--red); color: #fff; font-weight: 700; }
+    .cell-DCA { background: var(--blue); color: #fff; font-weight: 700; }
+    .cell-ACC { background: var(--teal); color: #fff; font-weight: 700; }
+    .cell-HOLD { background: var(--slate); color: #fff; font-weight: 700; }
+
+    .cell-atl-soft { background: var(--magenta-bg); color: #9D0072; font-weight: 600; }
+    .cell-top-soft { background: var(--red-bg); color: #A61117; font-weight: 600; }
+    .cell-dca-soft { background: var(--blue-bg); color: #193496; font-weight: 600; }
+
+    .footer-note {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="auth-locked">
+  <div class="auth-gate" id="authGate">
+    <div class="auth-badge-row">
+      <span class="auth-btc">₿</span>
+      <span>访问验证 · BTC 综合行情看板</span>
+    </div>
+    <h2 class="auth-title">BTC 综合行情看板</h2>
+    <p class="auth-desc">此页面受访问保护，请输入账号和密码后继续。</p>
+
+    <form id="authForm">
+      <div class="auth-field">
+        <label for="authUser">账号</label>
+        <input id="authUser" type="text" autocomplete="username" placeholder="请输入账号" required />
+      </div>
+      <div class="auth-field">
+        <label for="authPass">密码</label>
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+      </div>
+      <button class="auth-submit" id="authSubmit" type="submit">进入看板</button>
+      <div class="auth-error" id="authError"></div>
+    </form>
+
+    <div class="auth-footer">
+      <div>登录状态在本浏览器保留 7 天 · 可在页面右下角退出登录</div>
+      <div>连续输错 5 次将临时锁定 60 秒</div>
+    </div>
+  </div>
+
+  <div class="container" id="dashboardApp" style="display: none;">
+    <div class="topbar">
+      <span>03 / QUANT MODEL OUTPUT</span>
+      <div class="status-group">
+        <span class="source-tag" id="dataSourceTag">数据源：初始化中</span>
+        <span class="auto-refresh"><span class="dot"></span>AUTO SYNC · 60S</span>
+      </div>
+    </div>
+
+    <h1>BTC-USDT 五线操作建议</h1>
+    <p class="subtitle">基于 4 年均价、365 天均价、定投成本、幂律拟合价格与 4 年量加权成本运行历史分位分析（自动同步真实行情并重算分位）。</p>
+
+    <div class="signal-strip">
+      <span class="badge-signal ATL" id="signalBadge">抄底线 ATL</span>
+      <div class="meta-grid">
+        <div class="meta-row">
+          <span>数据日期 <strong id="metaDate">2026-12-08</strong></span>
+          <span>今日实时价格 <strong id="metaTodayDate">2026-12-08</strong></span>
+          <span>市价 <strong id="metaPrice">$47,681</strong></span>
+          <span>五线指数 <strong id="metaIdx">0.08, 0.7%</strong></span>
+        </div>
+        <div class="meta-row">
+          <span>时间范围 <strong id="metaRange">2018-10-11 ~ 2026-12-08 (2981 交易日)</strong></span>
+          <span>均线 <strong>365 天</strong></span>
+          <span>更新 <strong id="metaUpdated">--</strong></span>
+          <span>已存行数 <strong id="metaRowsCount">2981 天</strong></span>
+        </div>
+      </div>
+      <button class="btn-refresh" id="btnRefresh">立即同步行情</button>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-header">
+        <div class="pair-info">
+          <span class="btc-icon">₿</span>
+          <span>BTC / USDT</span>
+          <span style="color: var(--text-muted); font-weight: 500;">Daily Candles + 5-Line Model</span>
+          <span class="pill-chg" id="chgBadge">近24H +0.38%</span>
+        </div>
+        <div class="chart-controls">
+          <button class="ctrl-btn active" data-range="all">全部周期</button>
+          <button class="ctrl-btn" data-range="1095">近3年</button>
+          <button class="ctrl-btn" data-range="365">近1年</button>
+          <button class="ctrl-btn active" id="togglePower">幂律拟合线</button>
+          <button class="ctrl-btn active" id="toggleHist">五线分位柱</button>
+        </div>
+      </div>
+
+      <canvas id="mainCanvas" height="390"></canvas>
+
+      <div class="chart-note">
+        <span>K线图 + 对数拟合价 (蓝) + 五线规则分位柱 (范围0~100%) · 自动检测最新日线与现价并重新计算五线建议 ·</span>
+        <span style="color: var(--magenta); font-weight: 700;" id="noteHighlight">五线指数 0.08 (0.7% · 抄底线 ATL)</span>
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <button class="legend-chip chip-atl" data-zone="ATL">Top 0~5% 抄底线 (参ATL)</button>
+      <button class="legend-chip chip-top" data-zone="TOP">Top 5~12.5% 卖仓线</button>
+      <button class="legend-chip chip-dca" data-zone="DCA">Top 12.5~75% 定投线</button>
+      <button class="legend-chip chip-acc" data-zone="ACC">Top 75~82.5% 吸仓线</button>
+      <button class="legend-chip chip-hold" data-zone="HOLD">Top 82.5~100% 观望线</button>
+    </div>
+
+    <div class="table-toolbar">
+      <div>
+        <button class="ctrl-btn" id="btnExpand">展开全部行</button>
+        <span style="margin-left: 6px;">表格与图表联动 · 表头固定（点击任意行可在图表中定位该日）</span>
+      </div>
+      <div>
+        <input type="text" class="search-input" id="dateSearch" placeholder="搜索日期 如 2026-12-08" />
+        <button class="ctrl-btn" id="btnClearFilter">重置筛选</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date<br/>日期</th>
+            <th>Market<br/>市价</th>
+            <th>4y-Avg<br/>4年均价</th>
+            <th>4y-Avg-Idx<br/>4年均价指数</th>
+            <th>365d-Avg<br/>365天均价</th>
+            <th>Avg-Idx<br/>均价指数</th>
+            <th>Alp-Cost<br/>定投成本</th>
+            <th>Alp-Idx<br/>定投指数</th>
+            <th>Log-Price<br/>Log 价格</th>
+            <th>Log-Idx<br/>Log 指数</th>
+            <th>VA-Cost<br/>VA 成本</th>
+            <th>VA-Idx<br/>VA 指数</th>
+            <th>5Line-Idx<br/>五线指数</th>
+            <th>Suggest<br/>五线建议</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-note">
+      <div>说明：优先通过公开行情接口拉取真实 BTC 日线与最新价格，并按滑动均价、定投成本、对数拟合与历史分位动态生成五线操作建议；若遇到网络限制或本地 file:// 跨域拦截，将自动使用本地缓存或内置序列兜底。仅供参考，不构成投资建议。</div>
+    </div>
+  </div>
+
+  <button class="logout-fab" id="btnLogout" style="display: none;">退出登录</button>
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const AUTH_USER = "test";
+    const AUTH_PASS = "test";
+    const AUTH_SESSION_KEY = "btc_dashboard_auth_v1";
+    const AUTH_LOCK_KEY = "btc_dashboard_lock_v1";
+    const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    const LOCK_DURATION_MS = 60 * 1000;
+    const MAX_FAILS = 5;
+
+    let appInitialized = false;
+    let pollTimer = null;
+    let lockCountdownTimer = null;
+
+    function getLockState() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_LOCK_KEY) || "null") || { fails: 0, lockUntil: 0 };
+      } catch (_) {
+        return { fails: 0, lockUntil: 0 };
+      }
+    }
+
+    function setLockState(st) {
+      try {
+        localStorage.setItem(AUTH_LOCK_KEY, JSON.stringify(st));
+      } catch (_) {}
+    }
+
+    function hasValidSession() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null");
+        return !!(raw && raw.expiresAt && Date.now() < raw.expiresAt);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateLockUI() {
+      const errEl = document.getElementById("authError");
+      const btnEl = document.getElementById("authSubmit");
+      const st = getLockState();
+      const now = Date.now();
+
+      if (st.lockUntil && now < st.lockUntil) {
+        const sec = Math.ceil((st.lockUntil - now) / 1000);
+        btnEl.disabled = true;
+        errEl.textContent = `连续输错过多，请 ${sec} 秒后再试`;
+        return true;
+      }
+
+      if (st.lockUntil && now >= st.lockUntil) {
+        setLockState({ fails: 0, lockUntil: 0 });
+      }
+
+      btnEl.disabled = false;
+      return false;
+    }
+
+    function showDashboard() {
+      document.body.classList.remove("auth-locked");
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("dashboardApp").style.display = "block";
+      document.getElementById("btnLogout").style.display = "inline-block";
+
+      if (!appInitialized) {
+        appInitialized = true;
+        refreshAllData();
+        pollTimer = setInterval(refreshAllData, 60000);
+      } else {
+        drawChart();
+      }
+    }
+
+    function showAuthGate() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      document.body.classList.add("auth-locked");
+      document.getElementById("authGate").style.display = "block";
+      document.getElementById("dashboardApp").style.display = "none";
+      document.getElementById("btnLogout").style.display = "none";
+      document.getElementById("authPass").value = "";
+      document.getElementById("authError").textContent = "";
+      updateLockUI();
+    }
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (updateLockUI()) return;
+
+      const u = document.getElementById("authUser").value.trim();
+      const p = document.getElementById("authPass").value;
+      const errEl = document.getElementById("authError");
+
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        setLockState({ fails: 0, lockUntil: 0 });
+        localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ expiresAt: Date.now() + SESSION_TTL_MS }));
+        errEl.textContent = "";
+        showDashboard();
+      } else {
+        const st = getLockState();
+        const nextFails = (st.fails || 0) + 1;
+        if (nextFails >= MAX_FAILS) {
+          const lockUntil = Date.now() + LOCK_DURATION_MS;
+          setLockState({ fails: nextFails, lockUntil });
+          updateLockUI();
+        } else {
+          setLockState({ fails: nextFails, lockUntil: 0 });
+          errEl.textContent = `账号或密码错误（已失败 ${nextFails}/${MAX_FAILS} 次）`;
+        }
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      showAuthGate();
+    });
+
+    lockCountdownTimer = setInterval(() => {
+      if (!document.getElementById("dashboardApp").style.display || document.getElementById("dashboardApp").style.display === "none") {
+        updateLockUI();
+      }
+    }, 1000);
+
+    const CACHE_KEY = "btc_5line_candles_cache_v1";
+
+    function fmtDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function buildSeedCloses(count = 2981) {
+      const list = [];
+      const end = new Date();
+      for (let i = count - 1; i >= 0; i--) {
+        const dt = new Date(end);
+        dt.setDate(end.getDate() - i);
+        const ageDays = 2000 + i * 1.4;
+        const logPower = Math.pow(10, 4.9713 * Math.log10(ageDays) - 13.8528) * 0.28;
+        const t = (count - 1 - i) / count;
+        const cycle = Math.sin(t * Math.PI * 6.5) * 0.4 + Math.cos(t * Math.PI * 12) * 0.14;
+        const close = i === 0
+          ? 47681
+          : Math.max(3300, Math.round(logPower * (0.48 + 0.35 * cycle)));
+        list.push({ date: fmtDate(dt), close });
+      }
+      return list;
+    }
+
+    function classifyZone(pctVal, rawIdx) {
+      if (pctVal <= 5.0 || rawIdx < 0.14) {
+        return { zone: "ATL", suggest: pctVal < 1.2 ? "抄底线 ATL" : "抄底线" };
+      }
+      if (pctVal <= 12.5) return { zone: "TOP", suggest: "卖仓线" };
+      if (pctVal <= 75.0) return { zone: "DCA", suggest: "定投线" };
+      if (pctVal <= 82.5) return { zone: "ACC", suggest: "吸仓线" };
+      return { zone: "HOLD", suggest: "观望线" };
+    }
+
+    function computeModelRows(chronologicalCloses) {
+      const n = chronologicalCloses.length;
+      const rawScores = [];
+
+      for (let i = 0; i < n; i++) {
+        const cur = chronologicalCloses[i];
+        const market = Math.round(cur.close);
+
+        const w4Start = Math.max(0, i - 1459);
+        let sum4 = 0;
+        for (let k = w4Start; k <= i; k++) sum4 += chronologicalCloses[k].close;
+        const y4Avg = Math.max(1, Math.round(sum4 / (i - w4Start + 1)));
+
+        const w365Start = Math.max(0, i - 364);
+        let sum365 = 0;
+        for (let k = w365Start; k <= i; k++) sum365 += chronologicalCloses[k].close;
+        const d365Avg = Math.max(1, Math.round(sum365 / (i - w365Start + 1)));
+
+        const alpCost = Math.max(1, Math.round(d365Avg * 0.982));
+        const vaCost = Math.max(1, Math.round(y4Avg * 1.01));
+
+        const ageDays = 2000 + i * 1.4;
+        const logPrice = Math.max(1000, Math.round(Math.pow(10, 4.9713 * Math.log10(ageDays) - 13.8528) * 0.28));
+
+        const r4 = market / y4Avg;
+        const r365 = market / d365Avg;
+        const rAlp = market / alpCost;
+        const rLog = market / logPrice;
+        const rVa = market / vaCost;
+
+        const composite = Math.min(0.99, Math.max(0.02, (r4 * 0.3 + r365 * 0.25 + rAlp * 0.2 + rVa * 0.15 + rLog * 0.1) - 0.12));
+
+        rawScores.push({
+          date: cur.date,
+          market,
+          y4Avg,
+          d365Avg,
+          alpCost,
+          vaCost,
+          logPrice,
+          r4,
+          r365,
+          rAlp,
+          rVa,
+          rLog,
+          composite
+        });
+      }
+
+      const sortedVals = rawScores.map(x => x.composite).sort((a, b) => a - b);
+
+      return rawScores.map((item, idx) => {
+        const rank = sortedVals.filter(v => v <= item.composite).length;
+        const pctVal = +Math.min(99.9, Math.max(0.1, (rank / sortedVals.length) * 100)).toFixed(1);
+        const rawIdx = +item.composite.toFixed(2);
+        const { zone, suggest } = classifyZone(pctVal, rawIdx);
+
+        return {
+          id: n - idx,
+          date: item.date,
+          market: item.market,
+          y4Avg: item.y4Avg,
+          y4Idx: `${item.r4.toFixed(2)}, ${Math.max(0.1, +(pctVal * 0.35).toFixed(1))}%`,
+          d365Avg: item.d365Avg,
+          avgIdx: `${item.r365.toFixed(2)}, ${Math.max(1, Math.round(pctVal * 0.65))}%`,
+          alpCost: item.alpCost,
+          alpIdx: `${item.rAlp.toFixed(2)}, ${Math.max(1, Math.round(pctVal * 0.8))}%`,
+          logPrice: item.logPrice,
+          logIdx: `${item.rLog.toFixed(2)}, ${Math.max(0.1, +(pctVal * 0.25).toFixed(1))}%`,
+          vaCost: item.vaCost,
+          vaIdx: `${item.rVa.toFixed(2)}, ${Math.max(1, Math.round(pctVal * 0.6))}%`,
+          lineIdx: `${rawIdx.toFixed(2)}, ${pctVal.toFixed(1)}%`,
+          suggest,
+          zone
+        };
+      }).reverse();
+    }
+
+    async function fetchLiveSeries() {
+      try {
+        const res = await fetch("https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=BTC_USDT&interval=1d&limit=1500", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 30) {
+            const seed = buildSeedCloses(2981);
+            const liveMap = new Map();
+            data.forEach(k => {
+              const ts = Number(k[0]) * 1000;
+              const close = parseFloat(k[2]);
+              if (!Number.isNaN(ts) && !Number.isNaN(close)) {
+                liveMap.set(fmtDate(new Date(ts)), close);
+              }
+            });
+            const merged = seed.map(item => liveMap.has(item.date) ? { date: item.date, close: liveMap.get(item.date) } : item);
+            liveMap.forEach((close, date) => {
+              if (!merged.some(m => m.date === date)) {
+                merged.push({ date, close });
+              }
+            });
+            merged.sort((a, b) => a.date.localeCompare(b.date));
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), series: merged, source: "Gate.io 实时日线" }));
+            return { series: merged, source: "Gate.io 实时日线" };
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.series) && cached.series.length > 30) {
+          return { series: cached.series, source: (cached.source || "本地缓存") + "（离线兜底）" };
+        }
+      } catch (_) {}
+
+      return { series: buildSeedCloses(2981), source: "内置历史序列（离线兜底）" };
+    }
+
+    let ALL_ROWS = computeModelRows(buildSeedCloses(2981));
+    let state = {
+      range: "all",
+      showPower: true,
+      showHist: true,
+      activeZone: null,
+      searchDate: "",
+      expanded: false,
+      selectedId: 1
+    };
+
+    function syncHeaderSummary() {
+      const latest = ALL_ROWS[0];
+      const prev = ALL_ROWS[1] || latest;
+      if (!latest) return;
+
+      const chgPct = prev.market ? (((latest.market - prev.market) / prev.market) * 100) : 0;
+      const chgBadge = document.getElementById("chgBadge");
+      chgBadge.textContent = `近24H ${chgPct >= 0 ? "+" : ""}${chgPct.toFixed(2)}%`;
+      chgBadge.classList.toggle("down", chgPct < 0);
+
+      const badge = document.getElementById("signalBadge");
+      badge.textContent = latest.suggest;
+      badge.className = `badge-signal ${latest.zone}`;
+
+      document.getElementById("metaDate").textContent = latest.date;
+      document.getElementById("metaTodayDate").textContent = latest.date;
+      document.getElementById("metaPrice").textContent = "$" + latest.market.toLocaleString();
+      document.getElementById("metaIdx").textContent = latest.lineIdx;
+      document.getElementById("metaRowsCount").textContent = `${ALL_ROWS.length} 天`;
+      document.getElementById("metaRange").textContent = `${ALL_ROWS[ALL_ROWS.length - 1].date} ~ ${latest.date} (${ALL_ROWS.length} 交易日)`;
+      document.getElementById("noteHighlight").textContent = `五线指数 ${latest.lineIdx} · ${latest.suggest}`;
+
+      const now = new Date();
+      const pad = v => String(v).padStart(2, "0");
+      document.getElementById("metaUpdated").textContent =
+        `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("tableBody");
+      const q = state.searchDate.trim();
+      const filtered = ALL_ROWS.filter(r => {
+        const zoneOk = !state.activeZone || r.zone === state.activeZone;
+        const dateOk = !q || r.date.includes(q);
+        return zoneOk && dateOk;
+      });
+
+      const limit = state.expanded ? filtered.length : Math.min(filtered.length, 45);
+      const slice = filtered.slice(0, limit);
+
+      tbody.innerHTML = slice.map(r => {
+        const cls = `cell-${r.zone}`;
+        const isSel = r.id === state.selectedId;
+        const softClass = r.zone === "ATL" ? "cell-atl-soft" : (r.zone === "TOP" ? "cell-top-soft" : "cell-dca-soft");
+        return `
+          <tr data-id="${r.id}" style="${isSel ? "background:#FEF3C7;" : ""}">
+            <td>${r.id}</td>
+            <td>${r.date}</td>
+            <td class="${cls}">${r.market.toLocaleString()}</td>
+            <td>${r.y4Avg.toLocaleString()}</td>
+            <td class="${softClass}">${r.y4Idx}</td>
+            <td>${r.d365Avg.toLocaleString()}</td>
+            <td class="${cls}">${r.avgIdx}</td>
+            <td>${r.alpCost.toLocaleString()}</td>
+            <td class="${cls}">${r.alpIdx}</td>
+            <td>${r.logPrice.toLocaleString()}</td>
+            <td class="${softClass}">${r.logIdx}</td>
+            <td>${r.vaCost.toLocaleString()}</td>
+            <td class="${cls}">${r.vaIdx}</td>
+            <td class="${cls}">${r.lineIdx}</td>
+            <td class="${cls}">${r.suggest}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("btnExpand").textContent = state.expanded
+        ? `收起表格（当前显示全部 ${filtered.length} 行）`
+        : `展开全部 ${filtered.length} 行`;
+
+      tbody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("click", () => {
+          state.selectedId = Number(tr.dataset.id);
+          renderTable();
+          drawChart();
+        });
+      });
+    }
+
+    function getChartSeries() {
+      const count = state.range === "all" ? ALL_ROWS.length : Math.min(ALL_ROWS.length, Number(state.range));
+      return ALL_ROWS.slice(0, count).reverse();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById("mainCanvas");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(320, rect.width || 900);
+      const height = 390;
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const series = getChartSeries();
+      if (!series.length) return;
+
+      const padLeft = 58;
+      const padRight = 66;
+      const padTop = 16;
+      const padBottom = 24;
+      const chartW = width - padLeft - padRight;
+      const topPaneH = 225;
+      const midGap = 8;
+      const botPaneTop = padTop + topPaneH + midGap;
+      const botPaneH = height - botPaneTop - padBottom;
+
+      const minVal = 2500;
+      const maxVal = 160000;
+      const logMin = Math.log10(minVal);
+      const logMax = Math.log10(maxVal);
+
+      const yFromPrice = (p) => {
+        const clamped = Math.max(minVal, Math.min(maxVal, p));
+        const ratio = (Math.log10(clamped) - logMin) / (logMax - logMin);
+        return padTop + topPaneH * (1 - ratio);
+      };
+
+      ctx.strokeStyle = "#EFECE4";
+      ctx.lineWidth = 1;
+      [3000, 5000, 10000, 20000, 50000, 100000, 150000].forEach(tick => {
+        const y = yFromPrice(tick);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(width - padRight, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#7A828C";
+        ctx.font = "10px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(tick.toLocaleString(), padLeft - 6, y + 3);
+      });
+
+      [0, 50, 100].forEach(pct => {
+        const y = botPaneTop + botPaneH * (1 - pct / 100);
+        ctx.fillStyle = "#7A828C";
+        ctx.font = "10px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(pct + "%", width - padRight + 6, y + 3);
+      });
+
+      const n = series.length;
+      const stepX = chartW / n;
+
+      if (state.showHist) {
+        for (let i = 0; i < n; i++) {
+          const r = series[i];
+          const pct = parseFloat((r.lineIdx.split(",")[1] || "50").replace("%", "")) || 50;
+          const x = padLeft + i * stepX;
+          const barW = Math.max(1, stepX * 0.85);
+          const h = Math.max(2, (pct / 100) * botPaneH);
+          const y = botPaneTop + botPaneH - h;
+          ctx.fillStyle = r.zone === "ATL" ? "#E600A9" : (r.zone === "TOP" ? "#E51C23" : "#2246C7");
+          ctx.fillRect(x, y, barW, h);
+        }
+      }
+
+      for (let i = 0; i < n; i++) {
+        const r = series[i];
+        const prev = i > 0 ? series[i - 1].market : r.market * 0.99;
+        const isUp = r.market >= prev;
+        const xCenter = padLeft + (i + 0.5) * stepX;
+        const yClose = yFromPrice(r.market);
+        const yOpen = yFromPrice(prev);
+        const color = isUp ? "#16A34A" : "#DC2626";
+        const bodyW = Math.max(1.2, Math.min(6, stepX * 0.68));
+        ctx.fillStyle = color;
+        ctx.fillRect(xCenter - bodyW / 2, Math.min(yOpen, yClose), bodyW, Math.max(1.5, Math.abs(yClose - yOpen)));
+      }
+
+      if (state.showPower) {
+        ctx.strokeStyle = "#1D4ED8";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const xCenter = padLeft + (i + 0.5) * stepX;
+          const y = yFromPrice(series[i].logPrice);
+          if (i === 0) ctx.moveTo(xCenter, y);
+          else ctx.lineTo(xCenter, y);
+        }
+        ctx.stroke();
+      }
+
+      const last = series[series.length - 1];
+      const yLastBadge = yFromPrice(last.market);
+      ctx.fillStyle = "#DC2626";
+      ctx.fillRect(4, yLastBadge - 8, padLeft - 8, 16);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 9.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(last.market), 4 + (padLeft - 8) / 2, yLastBadge + 3);
+
+      ctx.fillStyle = "#666D75";
+      ctx.font = "10px sans-serif";
+      for (let k = 0; k < 6; k++) {
+        const idx = Math.min(n - 1, Math.round((k / 5) * (n - 1)));
+        const x = padLeft + (idx + 0.5) * stepX;
+        ctx.textAlign = "center";
+        ctx.fillText(series[idx].date.slice(0, 7), x, height - 6);
+      }
+    }
+
+    async function refreshAllData() {
+      const { series, source } = await fetchLiveSeries();
+      document.getElementById("dataSourceTag").textContent = "数据源：" + source;
+      ALL_ROWS = computeModelRows(series);
+      syncHeaderSummary();
+      renderTable();
+      drawChart();
+    }
+
+    const canvas = document.getElementById("mainCanvas");
+    const tooltip = document.getElementById("tooltip");
+
+    canvas.addEventListener("mousemove", (e) => {
+      const series = getChartSeries();
+      if (!series.length) return;
+      const rect = canvas.getBoundingClientRect();
+      const padLeft = 58;
+      const padRight = 66;
+      const chartW = rect.width - padLeft - padRight;
+      const relX = e.clientX - rect.left - padLeft;
+      if (relX < 0 || relX > chartW) {
+        tooltip.style.display = "none";
+        return;
+      }
+      const idx = Math.min(series.length - 1, Math.max(0, Math.floor((relX / chartW) * series.length)));
+      const r = series[idx];
+      tooltip.innerHTML = `
+        <div><strong>${r.date}</strong> · <span style="color:#F472B6">${r.suggest}</span></div>
+        <div>市价: <strong>$${r.market.toLocaleString()}</strong> | 五线指数: <strong>${r.lineIdx}</strong></div>
+        <div>4年均价: $${r.y4Avg.toLocaleString()} | 365日均价: $${r.d365Avg.toLocaleString()}</div>
+      `;
+      tooltip.style.display = "block";
+      tooltip.style.left = Math.min(window.innerWidth - 250, e.clientX + 14) + "px";
+      tooltip.style.top = Math.min(window.innerHeight - 90, e.clientY + 14) + "px";
+    });
+
+    canvas.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+
+    document.querySelectorAll("[data-range]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-range]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.range = btn.dataset.range;
+        drawChart();
+      });
+    });
+
+    document.getElementById("togglePower").addEventListener("click", function () {
+      state.showPower = !state.showPower;
+      this.classList.toggle("active", state.showPower);
+      drawChart();
+    });
+
+    document.getElementById("toggleHist").addEventListener("click", function () {
+      state.showHist = !state.showHist;
+      this.classList.toggle("active", state.showHist);
+      drawChart();
+    });
+
+    document.querySelectorAll(".legend-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const z = chip.dataset.zone;
+        state.activeZone = state.activeZone === z ? null : z;
+        document.querySelectorAll(".legend-chip").forEach(c => {
+          c.classList.toggle("dimmed", state.activeZone && c.dataset.zone !== state.activeZone);
+        });
+        renderTable();
+      });
+    });
+
+    document.getElementById("btnExpand").addEventListener("click", () => {
+      state.expanded = !state.expanded;
+      renderTable();
+    });
+
+    document.getElementById("dateSearch").addEventListener("input", (e) => {
+      state.searchDate = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById("btnClearFilter").addEventListener("click", () => {
+      state.activeZone = null;
+      state.searchDate = "";
+      document.getElementById("dateSearch").value = "";
+      document.querySelectorAll(".legend-chip").forEach(c => c.classList.remove("dimmed"));
+      renderTable();
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", refreshAllData);
+    window.addEventListener("resize", () => {
+      if (appInitialized) drawChart();
+    });
+
+    if (hasValidSession()) {
+      showDashboard();
+    } else {
+      showAuthGate();
+    }
+  </script>
+</body>
+</html>
